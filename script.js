@@ -51,42 +51,22 @@ function OnClick(block) {
     
 }
 
-function Scan(currentPlayer){
-    if(currentPlayer === firstPlayer){
-        for (let index = 0; index < blocks.length; index++) {
-            if(blocks[index].classList.contains('firstPlayer')){
-                if(blocks[index].textContent==="3"){
-                    blocks[index].textContent="0";
-                    blocks[index].classList.remove('firstPlayer');
-                    blocks[index].classList.add('empty');
-                    
-                }
-                if(blocks[index].textContent==="2"){
-                    blocks[index].textContent="3";
-                }
-                if(blocks[index].textContent==="1"){
-                    blocks[index].textContent="2";
-                }
+function Scan(currentPlayer) {
+    const playerClass = currentPlayer === firstPlayer ? 'firstPlayer' : 'secondPlayer';
+    const nextValue = currentPlayer === firstPlayer ? '2' : '3';
+    const resetValue = currentPlayer === firstPlayer ? '0' : '0';
+
+    for (let index = 0; index < blocks.length; index++) {
+        if (blocks[index].classList.contains(playerClass)) {
+            if (blocks[index].textContent === '3') {
+                blocks[index].textContent = resetValue;
+                blocks[index].classList.remove(playerClass);
+                blocks[index].classList.add('empty');
+            } else if (blocks[index].textContent === '2') {
+                blocks[index].textContent = '3';
+            } else if (blocks[index].textContent === '1') {
+                blocks[index].textContent = '2';
             }
-            
-        }
-    }else{
-        for (let index = 0; index < blocks.length; index++) {
-            if(blocks[index].classList.contains('secondPlayer')){
-                if(blocks[index].textContent==="3"){
-                    blocks[index].textContent="0";
-                    blocks[index].classList.remove('secondPlayer');
-                    blocks[index].classList.add('empty');
-                    
-                }
-                if(blocks[index].textContent==="2"){
-                    blocks[index].textContent="3";
-                }
-                if(blocks[index].textContent==="1"){
-                    blocks[index].textContent="2";
-                }
-            }
-            
         }
     }
 }
