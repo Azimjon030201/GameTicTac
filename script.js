@@ -48,8 +48,8 @@ function OnClick(block) {
 
 function Scan(currentPlayer) {
     const playerClass = currentPlayer === firstPlayer ? 'firstPlayer' : 'secondPlayer';
-    const nextValue = currentPlayer === firstPlayer ? '2' : '3';
-    const resetValue = currentPlayer === firstPlayer ? '0' : '0';
+   
+    const resetValue = '0';
 
     for (let index = 0; index < blocks.length; index++) {
         if (blocks[index].classList.contains(playerClass)) {
