@@ -31,14 +31,10 @@ function togglePlayer(currentPlayer) {
 
 function OnClick(block) {
        
-    if(currentPlayer === firstPlayer){
-        block.classList.remove('empty');
-        block.classList.add('firstPlayer');
-        
-    }else{
-        block.classList.remove('empty');
-        block.classList.add('secondPlayer');
-    }
+    const playerClass = currentPlayer === firstPlayer ? 'firstPlayer' : 'secondPlayer';
+    
+    block.classList.remove('empty');
+    block.classList.add(playerClass);
     block.textContent = "1";
 
     currentPlayer = togglePlayer(currentPlayer);
