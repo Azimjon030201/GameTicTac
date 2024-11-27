@@ -91,90 +91,26 @@ function Scan(currentPlayer){
     }
 }
 function Winner() {
-    //----------------------------------------------
-    if(blocks[0].classList.contains('firstPlayer') && 
-       blocks[1].classList.contains('firstPlayer') && 
-       blocks[2].classList.contains('firstPlayer')){
-        alert("Player 1 wins (GREEN)");
-       }
-    if(blocks[3].classList.contains('firstPlayer') && 
-       blocks[4].classList.contains('firstPlayer') && 
-       blocks[5].classList.contains('firstPlayer')){
-        alert("Player 1 wins (GREEN)");
-       }
-    if(blocks[6].classList.contains('firstPlayer') && 
-       blocks[7].classList.contains('firstPlayer') && 
-       blocks[8].classList.contains('firstPlayer')){
-        alert("Player 1 wins (GREEN)");
-       }
-    if(blocks[0].classList.contains('firstPlayer') && 
-       blocks[3].classList.contains('firstPlayer') && 
-       blocks[6].classList.contains('firstPlayer')){
-        alert("Player 1 wins (GREEN)");
-       }
-    if(blocks[1].classList.contains('firstPlayer') && 
-       blocks[4].classList.contains('firstPlayer') && 
-       blocks[7].classList.contains('firstPlayer')){
-        alert("Player 1 wins (GREEN)");
-       }
-    if(blocks[2].classList.contains('firstPlayer') && 
-       blocks[5].classList.contains('firstPlayer') && 
-       blocks[8].classList.contains('firstPlayer')){
-        alert("Player 1 wins (GREEN)");
-       }  
-       
-    if(blocks[0].classList.contains('firstPlayer') && 
-       blocks[4].classList.contains('firstPlayer') && 
-       blocks[8].classList.contains('firstPlayer')){
-        alert("Player 1 wins (GREEN)");
-       }
-    if(blocks[2].classList.contains('firstPlayer') && 
-       blocks[4].classList.contains('firstPlayer') && 
-       blocks[6].classList.contains('firstPlayer')){
-        alert("Player 1 wins (GREEN)");
-       }
-    //------------------------------------------------
+    const winningCombinations = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8], // horizontal wins
+        [0, 3, 6], [1, 4, 7], [2, 5, 8], // vertical wins
+        [0, 4, 8], [2, 4, 6] // diagonal wins
+    ];
 
- if(blocks[0].classList.contains('secondPlayer') && 
-    blocks[1].classList.contains('secondPlayer') && 
-    blocks[2].classList.contains('secondPlayer')){
-     alert("Player 2 wins (RED)");
-    }
- if(blocks[3].classList.contains('secondPlayer') && 
-    blocks[4].classList.contains('secondPlayer') && 
-    blocks[5].classList.contains('secondPlayer')){
-     alert("Player 2 wins (RED)");
-    }
- if(blocks[6].classList.contains('secondPlayer') && 
-    blocks[7].classList.contains('secondPlayer') && 
-    blocks[8].classList.contains('secondPlayer')){
-     alert("Player 2 wins (RED)");
-    }
- if(blocks[0].classList.contains('secondPlayer') && 
-    blocks[3].classList.contains('secondPlayer') && 
-    blocks[6].classList.contains('secondPlayer')){
-     alert("Player 2 wins (RED)");
-    }
- if(blocks[1].classList.contains('secondPlayer') && 
-    blocks[4].classList.contains('secondPlayer') && 
-    blocks[7].classList.contains('secondPlayer')){
-     alert("Player 2 wins (RED)");
-    }
- if(blocks[2].classList.contains('secondPlayer') && 
-    blocks[5].classList.contains('secondPlayer') && 
-    blocks[8].classList.contains('secondPlayer')){
-     alert("Player 2 wins (RED)");
-    }  
-    
- if(blocks[0].classList.contains('secondPlayer') && 
-    blocks[4].classList.contains('secondPlayer') && 
-    blocks[8].classList.contains('secondPlayer')){
-     alert("Player 2 wins (RED)");
-    }
- if(blocks[2].classList.contains('secondPlayer') && 
-    blocks[4].classList.contains('secondPlayer') && 
-    blocks[6].classList.contains('secondPlayer')){
-     alert("Player 2 wins (RED)");
+    for (let i = 0; i < winningCombinations.length; i++) {
+        const combination = winningCombinations[i];
+        if (blocks[combination[0]].classList.contains('firstPlayer') &&
+            blocks[combination[1]].classList.contains('firstPlayer') &&
+            blocks[combination[2]].classList.contains('firstPlayer')) {
+            alert("Player 1 wins (GREEN)");
+            return;
+        }
+        if (blocks[combination[0]].classList.contains('secondPlayer') &&
+            blocks[combination[1]].classList.contains('secondPlayer') &&
+            blocks[combination[2]].classList.contains('secondPlayer')) {
+            alert("Player 2 wins (RED)");
+            return;
+        }
     }
     
 }
