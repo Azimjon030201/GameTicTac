@@ -1,0 +1,200 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+.playground{
+
+    width: 600px;
+    height: 600px;
+    
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 20px auto;
+}
+.block{
+    width: 100%;
+    height: 100%;
+    border: 1px solid black;
+}
+.block:hover{
+    transform: scale(0.9);
+    transition: 0.5s;
+    border-radius: 10px;
+    
+}
+table, th,td{
+    border: 1px solid black;
+}
+.firstPlayer{
+    background-color: rgb(4, 250, 4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:blue;
+    font-size: 30px;
+}
+.secondPlayer{
+    background-color: rgb(255, 77, 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:blue;
+    font-size: 30px;
+}
+.empty{
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:blue;
+    font-size: 30px;
+    
+}
+#restart{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 50px;
+    margin: 20px auto;
+    text-transform: uppercase;
+    color: blue;
+    background-color:bisque;
+    border: none;
+    border-radius: 10px;
+    
+}
+#restart:hover{
+    transform: scale(1.1);
+    transition: 0.5s;
+    box-shadow: 5px 5px 10px gray;
+}
+
+/* Extra small devices (phones, 600px and down) */
+@media only screen and (max-width: 600px) {
+    .playground{
+
+        width: 80%;
+        height: 300px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 20px auto;
+    }
+    #restart{
+        font-size: 36px;
+    }
+}
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media only screen and (min-width: 600px) {
+    .playground{
+
+        width: 80%;
+        height: 50vh;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 20px auto;
+    }
+    #restart{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50%;
+        height: 100px;
+        margin: 20px auto;
+        text-transform: uppercase;
+        color: blue;
+        background-color:bisque;
+        border: none;
+        border-radius: 10px;
+        font-size: 36px;
+    }
+    .block{
+        font-size: 36px;
+    }
+}
+
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (min-width: 768px) {
+    .playground{
+        
+        width: 80%;
+        height: 55vh;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 20px auto;
+    }
+    .block{
+        font-size: 48px;
+    }
+    #restart{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50%;
+        height: 100px;
+        margin: 20px auto;
+        text-transform: uppercase;
+        color: blue;
+        background-color:bisque;
+        border: none;
+        border-radius: 10px;
+        font-size: 36px;
+    }
+}
+
+/* Large devices (laptops/desktops, 992px and up) */
+@media only screen and (min-width: 992px) {
+    .playground{
+
+        width: 600px;
+        height: 600px;
+        
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 20px auto;
+    }
+    #restart{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30%;
+        height: 75px;
+        margin: 20px auto;
+        text-transform: uppercase;
+        color: blue;
+        background-color:bisque;
+        border: none;
+        border-radius: 10px;
+        font-size: 32px;
+    }
+}
+
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+@media only screen and (min-width: 1200px) {
+    .playground{
+
+        width: 600px;
+        height: 600px;
+        
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 20px auto;
+    }
+    #restart{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20%;
+        height: 75px;
+        margin: 20px auto;
+        text-transform: uppercase;
+        color: blue;
+        background-color:bisque;
+        border: none;
+        border-radius: 10px;
+        font-size: 28px;
+    }
+}
