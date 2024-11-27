@@ -26,12 +26,7 @@ let currentPlayer = firstPlayer;
 
 //toggle player function
 function togglePlayer(currentPlayer) {
-    if (currentPlayer === firstPlayer) {
-        currentPlayer = secondPlayer;
-    }else{
-        currentPlayer = firstPlayer;
-    }
-    return currentPlayer;
+    return currentPlayer === firstPlayer ? secondPlayer : firstPlayer;
 }
 
 function OnClick(block) {
