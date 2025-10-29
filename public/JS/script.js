@@ -7,6 +7,7 @@ for (let index = 1; index <= 9; index++) {
     blocks.push(document.getElementById(`block${index}`))
     
 }
+
 function init(){
     for (let index = 0; index < blocks.length; index++) {
         //add class empty
